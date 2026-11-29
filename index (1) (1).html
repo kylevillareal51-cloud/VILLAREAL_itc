@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Villareal – Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+
+  <!-- Plain JavaScript (no Babel/JSX), so nothing has to compile in the browser -->
+  <script>
+    (function () {
+      var h = React.createElement;
+      var useState = React.useState;
+      var useEffect = React.useEffect;
+      var useRef = React.useRef;
+
+      var PROFILE = {
+        name: "KYLE CHRISTIAN G. VILLAREAL",
+        role: "Information Technology Student & Aspiring Software Developer",
+        tagline: "I build clean, useful web apps and enjoy turning ideas into working software.",
+        welcome: "Welcome to my site. Take a look around and get in touch.",
+        about: "I’m curious about how software shapes everyday life. Outside of coding, I like to learn new things, play and listen to music, and spend time outdoors.",
+        email: "kyle.christian.villareal@adamson.edu.ph",
+        github: "#",
+        linkedin: "#"
+      };
+
+      var EDUCATION = [
+        { title: "B.S. in Information Technology", detail: "Adamson University · 2026 – 2030" },
+        { title: "Senior High School", detail: "Angeles University Foundation · 2024 – 2026" }
+      ];
+
+      var INTERESTS = ["Web development", "Open source", "UI design", "Problem solving"];
+      var HOBBIES = ["Reading", "Photography", "Badminton", "Travel"];
+
+      var SKILLS = {
+        Languages: ["JavaScript", "Python", "Java", "HTML & CSS", "SQL"],
+        Frameworks: ["React", "Next.js", "Node.js", "Express"],
+        Tools: ["Git & GitHub", "VS Code", "Vercel", "Figma", "Postman"]
+      };
+
+      var NAV_ITEMS = [
+        { id: "home", label: "Home" },
+        { id: "education", label: "Education" },
+        { id: "about", label: "About me" },
+        { id: "skills", label: "Skills" },
+        { id: "contact", label: "Contact" }
+      ];
+
+      function scrollToSection(event, id) {
+        event.preventDefault();
+        document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+      }
+
+      function Section(props) {
+        var ref = useRef(null);
+        var st = useState("");
+        var state = st[0], setState = st[1];
+
+        useEffect(function () {
+          // If IntersectionObserver is missing, just show the section.
+          if (!("IntersectionObserver" in window)) { setState("visible"); return; }
+          var observer = new IntersectionObserver(function (entries) {
+            var entry = entries[0];
+            if (entry.isIntersecting) setState("visible");
+            else if (entry.boundingClientRect.top < 0) setState("above");
+            else setState("");
+          }, { threshold: 0.15 });
+          observer.observe(ref.current);
+          return function () { observer.disconnect(); };
+        }, []);
+
+        return h("section", { id: props.id, ref: ref, className: "section " + state }, props.children);
+      }
+
+      function Sidebar(props) {
+        return h("aside", { className: "sidebar" },
+          h("p", { className: "brand" }, PROFILE.name),
+          h("nav", { className: "nav" },
+            NAV_ITEMS.map(function (item) {
+              return h("a", {
+                key: item.id,
+                href: "#" + item.id,
+                className: "nav-link" + (props.activeId === item.id ? " active" : ""),
+                onClick: function (e) { scrollToSection(e, item.id); }
+              }, item.label);
+            })
+          )
+        );
+      }
+
+      function ChipGroup(props) {
+        return h(React.Fragment, null,
+          h("h3", null, props.title),
+          h("div", { className: "chips" },
+            props.items.map(function (item) {
+              return h("span", { key: item, className: "chip" }, item);
+            })
+          )
+        );
+      }
+
+      function BulletList(props) {
+        return h("div", null,
+          h("h3", null, props.title),
+          h("ul", null, props.items.map(function (item) {
+            return h("li", { key: item }, item);
+          }))
+        );
+      }
+
+      function Avatar() {
+        return h("div", { className: "avatar" },
+          h("svg", { width: 112, height: 112, viewBox: "0 0 112 112" },
+            h("circle", { cx: 56, cy: 42, r: 23, fill: "#7fd8c8" }),
+            h("path", { d: "M14 100c0-22 18-34 42-34s42 12 42 34z", fill: "#7fd8c8" })
+          )
+        );
+      }
+
+      function Home() {
+        return h(Section, { id: "home" },
+          h(Avatar),
+          h("h1", null, "Hi, I’m " + PROFILE.name + "."),
+          h("p", { className: "role" }, PROFILE.role),
+          h("p", { className: "lead" }, PROFILE.tagline),
+          h("p", null, PROFILE.welcome),
+          h("a", { className: "button", href: "#contact", onClick: function (e) { scrollToSection(e, "contact"); } }, "Contact me")
+        );
+      }
+
+      function Education() {
+        return h(Section, { id: "education" },
+          h("h2", null, "Education"),
+          EDUCATION.map(function (item) {
+            return h("div", { key: item.title, className: "education-item" },
+              h("strong", null, item.title),
+              h("span", { className: "muted" }, item.detail)
+            );
+          })
+        );
+      }
+
+      function About() {
+        return h(Section, { id: "about" },
+          h("h2", null, "About me"),
+          h("p", { className: "lead" }, PROFILE.about),
+          h("div", { className: "columns" },
+            h(BulletList, { title: "Interests", items: INTERESTS }),
+            h(BulletList, { title: "Hobbies", items: HOBBIES })
+          )
+        );
+      }
+
+      function Skills() {
+        return h(Section, { id: "skills" },
+          h("h2", null, "Skills"),
+          Object.keys(SKILLS).map(function (title) {
+            return h(ChipGroup, { key: title, title: title, items: SKILLS[title] });
+          })
+        );
+      }
+
+      function Contact() {
+        return h(Section, { id: "contact" },
+          h("h2", null, "Contact"),
+          h("p", { className: "lead" }, "The best way to reach me is by email."),
+          h("a", { className: "button", href: "mailto:" + PROFILE.email }, PROFILE.email),
+          h("p", { className: "social-links", style: { marginTop: 24 } },
+            h("a", { href: PROFILE.github }, "GitHub"),
+            h("a", { href: PROFILE.linkedin }, "LinkedIn")
+          )
+        );
+      }
+
+      function App() {
+        var st = useState("home");
+        var activeId = st[0], setActiveId = st[1];
+
+        useEffect(function () {
+          function updateActive() {
+            var current = "home";
+            NAV_ITEMS.forEach(function (item) {
+              var el = document.getElementById(item.id);
+              if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = item.id;
+            });
+            setActiveId(current);
+          }
+          updateActive();
+          window.addEventListener("scroll", updateActive, { passive: true });
+          return function () { window.removeEventListener("scroll", updateActive); };
+        }, []);
+
+        return h("div", { className: "layout" },
+          h(Sidebar, { activeId: activeId }),
+          h("main", { className: "content" },
+            h(Home), h(Education), h(About), h(Skills), h(Contact),
+            h("footer", { className: "footer" }, "© 2026 " + PROFILE.name)
+          )
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+    })();
+  </script>
+</body>
+</html>
