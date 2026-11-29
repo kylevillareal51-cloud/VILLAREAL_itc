@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name – Portfolio</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #0d1a30;
+      --text: #e9eefb;
+      --muted: #9aa7c4;
+      --accent: #7fd8c8;
+      --chip: #14384d;
+      --line: #1f2e50;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    .layout {
+      display: flex;
+      max-width: 1100px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      align-self: flex-start;
+      flex: none;
+      width: 216px;
+      height: 100vh;
+      padding-top: 44px;
+      border-right: 1px solid var(--line);
+    }
+
+    .content {
+      flex: 1;
+      min-width: 0;
+      padding-left: 33px;
+    }
+
+    .brand {
+      margin: 0 0 42px;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .nav-link {
+      display: block;
+      margin-bottom: 21px;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+    }
+
+    .section {
+      min-height: 420px;
+      padding: 46px 0 56px;
+      border-bottom: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(70px);
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  opacity 0.8s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .section.above {
+      transform: translateY(-70px);
+    }
+
+    .section:last-of-type {
+      border-bottom: 0;
+    }
+
+    h1 {
+      margin: 6px 0 18px;
+      font-size: 68px;
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 40px;
+      line-height: 1.1;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .role {
+      color: var(--accent);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .lead {
+      font-size: 21px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 132px;
+      height: 132px;
+      border-radius: 26px;
+      background: #12233f;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--chip);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .social-links a {
+      margin-right: 20px;
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .education-item {
+      margin-bottom: 18px;
+    }
+
+    .education-item strong {
+      display: block;
+    }
+
+    .footer {
+      padding: 60px 0 20px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        display: block;
+        padding: 0 20px;
+      }
+
+      .sidebar {
+        position: static;
+        width: auto;
+        height: auto;
+        padding: 22px 0 8px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        margin-bottom: 16px;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+      }
+
+      .nav-link {
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+
+      .content {
+        padding-left: 0;
+      }
+
+      h1 { font-size: 46px; }
+      h2 { font-size: 34px; }
+
+      .columns {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    
+    const PROFILE = {
+      name: "KYLE CHRISTIAN G. VILLAREAL",
+      role: "Information Technology Student & Aspiring Software Developer",
+      tagline: "I build clean, useful web apps and enjoy turning ideas into working software.",
+      welcome: "Welcome to my site. Take a look around and get in touch.",
+      about:
+        "I'm curious about how software shapes everyday life. Outside of coding, I like to learn new things, play and listen to music, and spend time outdoors.",
+      email: "kyle.christian.villareal@adamson.edu.ph",
+      github: "#",
+      linkedin: "#",
+    };
+
+    const EDUCATION = [
+      { title: "B.S. in Information Technology", detail: "Adamson University · 2026 – 2030" },
+      { title: "Senior High School", detail: "Angeles University Foundation · 2024 – 2026" },
+    ];
+
+    const INTERESTS = ["Web development", "Open source", "UI design", "Problem solving"];
+    const HOBBIES = ["Reading", "Photography", "Badminton", "Travel"];
+
+    const SKILLS = {
+      Languages: ["JavaScript", "Python", "Java", "HTML & CSS", "SQL"],
+      Frameworks: ["React", "Next.js", "Node.js", "Express"],
+      Tools: ["Git & GitHub", "VS Code", "Vercel", "Figma", "Postman"],
+    };
+
+    const NAV_ITEMS = [
+      { id: "home", label: "Home" },
+      { id: "education", label: "Education" },
+      { id: "about", label: "About me" },
+      { id: "skills", label: "Skills" },
+      { id: "contact", label: "Contact" },
+    ];
+
+    function scrollToSection(event, id) {
+      event.preventDefault();
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    function Section({ id, children }) {
+      const ref = useRef(null);
+      const [state, setState] = useState(""); 
+
+      useEffect(() => {
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              setState("visible");
+            } else if (entry.boundingClientRect.top < 0) {
+              setState("above");
+            } else {
+              setState("");
+            }
+          },
+          { threshold: 0.15 }
+        );
+
+        observer.observe(ref.current);
+        return () => observer.disconnect();
+      }, []);
+
+      return (
+        <section id={id} ref={ref} className={`section ${state}`}>
+          {children}
+        </section>
+      );
+    }
+
+    function Sidebar({ activeId }) {
+      return (
+        <aside className="sidebar">
+          <p className="brand">{PROFILE.name}</p>
+          <nav className="nav">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`nav-link ${activeId === item.id ? "active" : ""}`}
+                onClick={(e) => scrollToSection(e, item.id)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </aside>
+      );
+    }
+
+    function ChipGroup({ title, items }) {
+      return (
+        <>
+          <h3>{title}</h3>
+          <div className="chips">
+            {items.map((item) => (
+              <span key={item} className="chip">{item}</span>
+            ))}
+          </div>
+        </>
+      );
+    }
+
+    function BulletList({ title, items }) {
+      return (
+        <div>
+          <h3>{title}</h3>
+          <ul>
+            {items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    function Avatar() {
+      return (
+        <div className="avatar">
+          <svg width="112" height="112" viewBox="0 0 112 112">
+            <circle cx="56" cy="42" r="23" fill="#7fd8c8" />
+            <path d="M14 100c0-22 18-34 42-34s42 12 42 34z" fill="#7fd8c8" />
+          </svg>
+        </div>
+      );
+    }
+
+    function Home() {
+      return (
+        <Section id="home">
+          <Avatar />
+          <h1>Hi, I'm {PROFILE.name}.</h1>
+          <p className="role">{PROFILE.role}</p>
+          <p className="lead">{PROFILE.tagline}</p>
+          <p>{PROFILE.welcome}</p>
+          <a className="button" href="#contact" onClick={(e) => scrollToSection(e, "contact")}>
+            Contact me
+          </a>
+        </Section>
+      );
+    }
+
+    function Education() {
+      return (
+        <Section id="education">
+          <h2>Education</h2>
+          {EDUCATION.map((item) => (
+            <div key={item.title} className="education-item">
+              <strong>{item.title}</strong>
+              <span className="muted">{item.detail}</span>
+            </div>
+          ))}
+        </Section>
+      );
+    }
+
+    function About() {
+      return (
+        <Section id="about">
+          <h2>About me</h2>
+          <p className="lead">{PROFILE.about}</p>
+          <div className="columns">
+            <BulletList title="Interests" items={INTERESTS} />
+            <BulletList title="Hobbies" items={HOBBIES} />
+          </div>
+        </Section>
+      );
+    }
+
+    function Skills() {
+      return (
+        <Section id="skills">
+          <h2>Skills</h2>
+          {Object.entries(SKILLS).map(([title, items]) => (
+            <ChipGroup key={title} title={title} items={items} />
+          ))}
+        </Section>
+      );
+    }
+
+    function Contact() {
+      return (
+        <Section id="contact">
+          <h2>Contact</h2>
+          <p className="lead">The best way to reach me is by email.</p>
+          <a className="kyle.christian.villareal@adamson.edu.ph" href={`mailto:${kyle.christian.villareal@adamson.edu.ph}`}>{kyle.christian.villareal@adamson.edu.ph}</a>
+          <p className="social-links" style={{ marginTop: 24 }}>
+            <a href={PROFILE.github}>GitHub</a>
+            <a href={PROFILE.linkedin}>LinkedIn</a>
+          </p>
+        </Section>
+      );
+    }
+
+    function App() {
+      const [activeId, setActiveId] = useState("home");
+
+      useEffect(() => {
+        function updateActive() {
+          let current = "home";
+          NAV_ITEMS.forEach(({ id }) => {
+            const el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) {
+              current = id;
+            }
+          });
+          setActiveId(current);
+        }
+
+        updateActive();
+        window.addEventListener("scroll", updateActive, { passive: true });
+        return () => window.removeEventListener("scroll", updateActive);
+      }, []);
+
+      return (
+        <div className="layout">
+          <Sidebar activeId={activeId} />
+          <main className="content">
+            <Home />
+            <Education />
+            <About />
+            <Skills />
+            <Contact />
+            <footer className="footer">© 2026 {PROFILE.name}</footer>
+          </main>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
